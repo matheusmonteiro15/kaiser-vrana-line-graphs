@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hamilton Cycles in 5-Connected Line Graphs (Kaiser-Vrána 2012, 2020)"
+  description: >-
+    Complete, sorry-free Lean 4 / Mathlib formalization of T. Kaiser and P. Vrána's theorem
+    (2012, European J. Combin. 33, 924-947, arXiv:1009.3754) that every 5-connected line graph
+    of minimum degree at least 6 is Hamiltonian (and in fact Hamilton-connected for all finite
+    simple graphs without any minimum-degree restriction on the root graph), powered by their
+    Skeletal Lemma (2020, arXiv:2001.00037). Also formalizes the Spanning Quasitree theorem
+    (Theorem 4), the even quasitree X-join lemma (Lemmas 18, 21, and 26), and the dominating
+    Eulerian subgraph theorem for essentially 5-edge-connected multigraphs with minimum edge
+    weight at least 6 (Proposition 22). Yields a complete proof of the verbatim
+    formal-conjectures target
+    ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.five_connected_minDegree_six.
+  authors:
+    - "Matheus Cavalcante Monteiro"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Matheus Cavalcante Monteiro"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C76", "05C65"]
+
+sources:
+  - title: "Hamilton cycles in 5-connected line graphs"
+    authors:
+      - "T. Kaiser"
+      - "P. Vrána"
+    type: "paper"
+    id: "arXiv:1009.3754"
+    location: "European J. Combin. 33 (2012), 924-947"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Primary source for Theorem 1 (Hamiltonicity of 5-connected line graphs with minimum degree
+      at least 6), Theorem 4 (anticonnected spanning quasitrees of 4-edge-connected
+      3-hypergraphs with no 3-hyperedge in any 4-edge-cut), Lemmas 18, 21, and 26 (X-joins in
+      the expansion multigraph of an anticonnected quasitree), Proposition 22 (dominating
+      Eulerian subgraphs in essentially 5-edge-connected multigraphs of minimum edge weight
+      at least 6), and Section 9 / Theorem 25 (Hamilton-connectedness of 5-connected line graphs
+      of minimum degree at least 6).
+  - title: "A skeletal lemma for 3-hypergraphs"
+    authors:
+      - "T. Kaiser"
+      - "P. Vrána"
+    type: "preprint"
+    id: "arXiv:2001.00037"
+    location: "https://arxiv.org/abs/2001.00037"
+    relationship: "closely-follows"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Provides the Skeletal Lemma (Corollary 8) proving that every finite 3-hypergraph admits an
+      acyclic quasigraph pi and a pi-skeletal partition P of V, replacing the earlier exposure
+      argument used to construct anticonnected spanning quasitrees.
+  - title: "formal-conjectures: FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    type: "formalization"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Verbatim source (Apache-2.0) of
+      ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.five_connected_minDegree_six
+      and (via FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Connectivity.lean)
+      SimpleGraph.IsKConnected.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f1a3c195f344443d9086d175f44f3ae9a57587d2/FormalConjectures/Other/ThomassenLineGraphConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.five_connected_minDegree_six
+      and SimpleGraph.IsKConnected verbatim from formal-conjectures and supplies a complete
+      sorry-free Lean 4 / Mathlib proof alongside the Skeletal Lemma (2020), spanning quasitree,
+      even X-join, dominating Eulerian subgraph, and Hamilton-connectedness theorems.
+
+status:
+  scope: >-
+    Proves all six theorems in Challenge.lean in full: the Skeletal Lemma (Kaiser-Vrána 2020,
+    Corollary 8), the Spanning Quasitree theorem (2012, Theorem 4), the even quasitree X-join
+    lemma (2012, Lemmas 18, 21, and 26), the dominating Eulerian subgraph theorem (2012,
+    Proposition 22), Hamilton-connectedness of 5-connected line graphs with minimum degree at
+    least 6 for all finite simple graphs (2012, Section 9 / Theorem 25), and the verbatim
+    formal-conjectures target thomassen_line_graph_conjecture.variants.five_connected_minDegree_six.
+    Does not resolve Thomassen's 4-connected line graph conjecture or Matthews-Sumner.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI agent formalized all eight modules of the proof in Lean 4 / Mathlib (Defs, AntiConn,
+        PlaneSeq, Skeletal, SpanningQuasitree, EvenJoin, EssentialMultigraph, LineGraph) and
+        verified compilation (lake --wfail build), standard axioms, metadata schema, and
+        3-kernel lake comparator checks locally.
+      cost:
+        wall_time: "under 10 hours (2026-12-26 to 2026-12-27)"
+        spend_usd: "subscription-based"
+        hardware: "local machine (WSL2 Ubuntu 24.04)"
+      prompting_notes: >-
+        Human maintainer selected the Kaiser-Vrána 5-connected line graph problem from
+        formal-conjectures, provided the arXiv sources for Kaiser-Vrána (2012, 2020), and
+        reviewed the standalone Palomar repository before publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author selected the problem, supplied the source references, reviewed the packaged
+    repository, and controls publication; the AI agent formalized the Lean 4 proof across eight
+    modules and ran local build, axiom, metadata, and 3-kernel Comparator verification.
+
+fidelity:
+  divergences: >-
+    None known. SimpleGraph.IsKConnected and
+    thomassen_line_graph_conjecture.variants.five_connected_minDegree_six in Challenge.lean are
+    copied verbatim from google-deepmind/formal-conjectures. For the multigraph and
+    3-hypergraph theorems, finite multigraphs and 3-hypergraphs are represented as structures
+    Multigraph V E (ends : E -> Sym2 V) and Hypergraph3 V E (verts : E -> Finset V with
+    cardinality 2 or 3). Note that kaiser_vrana_hamilton_connected_line_graph holds for all
+    finite simple graphs G without imposing any minimum-degree restriction on G.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Mechanically verified in Lean 4 against Mathlib (zero sorry, zero warnings under
+    lake --wfail build, only standard axioms propext, Classical.choice, Quot.sound) and
+    checked via lake comparator across Lean's kernel, NanoDa, and con-ron comparing
+    Solution against Challenge.
+
+alignment:
+  namespace: "ThomassenLineGraphConjecture"
+  statements:
+    - source: "Kaiser-Vrána (2012), Theorem 1; formal-conjectures Other/ThomassenLineGraphConjecture.lean"
+      lean: "ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.five_connected_minDegree_six"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact verbatim match with formal-conjectures."
+    - source: "Kaiser-Vrána (2012), Section 9 / Theorem 25"
+      lean: "ThomassenLineGraphConjecture.kaiser_vrana_hamilton_connected_line_graph"
+      module: "Challenge"
+      status: "proved"
+      note: "Every 5-connected line graph of minimum degree at least 6 is Hamilton-connected (no delta(G) >= 3 assumption)."
+    - source: "Kaiser-Vrána (2012), Proposition 22"
+      lean: "ThomassenLineGraphConjecture.kaiser_vrana_dominating_eulerian"
+      module: "Challenge"
+      status: "proved"
+      note: "Every finite loopless essentially 5-edge-connected multigraph with minimum edge weight at least 6 has a connected Eulerian subgraph spanning all vertices of degree at least 4."
+    - source: "Kaiser-Vrána (2012), Lemmas 18, 21 & 26"
+      lean: "ThomassenLineGraphConjecture.kaiser_vrana_even_quasitree_join"
+      module: "Challenge"
+      status: "proved"
+      note: "Every anticonnected quasitree of a finite 3-hypergraph yields a connected X-join spanning V in H.expand for every even X subseteq V."
+    - source: "Kaiser-Vrána (2012), Theorem 4"
+      lean: "ThomassenLineGraphConjecture.kaiser_vrana_spanning_quasitree"
+      module: "Challenge"
+      status: "proved"
+      note: "Every finite 4-edge-connected 3-hypergraph with no 3-hyperedge in any 4-edge-cut admits an anticonnected quasitree."
+    - source: "Kaiser-Vrána (2020), Corollary 8"
+      lean: "ThomassenLineGraphConjecture.kaiser_vrana_skeletal_lemma"
+      module: "Challenge"
+      status: "proved"
+      note: "Every finite 3-hypergraph admits an acyclic quasigraph pi and a pi-skeletal partition P of V."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the formalized connectivity definition and
+  target statement; PalomarRegistry/PalomarTemplate for the repository template and verification
+  checks.

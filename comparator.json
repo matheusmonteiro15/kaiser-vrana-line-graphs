@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ThomassenLineGraphConjecture.thomassen_line_graph_conjecture.variants.five_connected_minDegree_six",
+    "ThomassenLineGraphConjecture.kaiser_vrana_skeletal_lemma",
+    "ThomassenLineGraphConjecture.kaiser_vrana_spanning_quasitree",
+    "ThomassenLineGraphConjecture.kaiser_vrana_even_quasitree_join",
+    "ThomassenLineGraphConjecture.kaiser_vrana_dominating_eulerian",
+    "ThomassenLineGraphConjecture.kaiser_vrana_hamilton_connected_line_graph"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
